@@ -1,0 +1,599 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The exponent of directed last passage\\ on the planar branching random walk}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Give every dyadic square of side $2^{-k}$, $0\le k<n$, in the unit square an independent standard normal label, and let the weight of a cell of side $2^{-n}$ be the sum of the labels of the squares containing it. We show that the largest total weight of an up-right path of cells between opposite corners is $2^nn^{3/4+o(1)}$. More precisely, its mean lies between constant multiples of $2^nn^{3/4}$ and $2^nn^{3/4}(\log n)^{3/4}$. Ganguly, Ginsburg and Nam proved a lower bound of order $2^nn^{1/2}/\log n$, and Ganguly, Ginsburg and Jing suggested that the exponent $1/2$ might be sharp. The lower bound $2^nn^{3/4}$ holds in every dimension at least two, and with probability tending to one some directed path contains at least $c\,2^nn^{-1/4}$ cells of weight at least $c\,n^{3/4}$. Hence the bound $2^ne^{-n^\beta}$, $\beta>0$, for the number of cells of weight at least $n^\gamma$ on a directed path, which Ganguly, Ginsburg and Jing found not unnatural to conjecture for every $\gamma>1/2$, fails for $1/2<\gamma<3/4$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 60K35; Secondary 60G15, 60J80, 60K37.
+
+\noindent\textit{Keywords.} Last passage percolation, branching random walk, log-correlated field, directed path, thick points, Gaussian process.
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{nt:model}Fix a dimension $d\ge2$ and an integer $n\ge1$, and put $N=2^n$. \phantomsection\label{nt:levels}For $0\le k<n$ let $r_k=N2^{-k}$ and divide $\{0,\ldots,N-1\}^d$ into the $2^{dk}$ cubes of side $r_k$ with corners in $r_k\mathbb Z^d$. We call them the boxes of level $k$. After scaling by $1/N$ they are the dyadic cubes of side $2^{-k}$ in the unit cube, and a site is a cell of side $2^{-n}$. \phantomsection\label{nt:label}To every box $Q$ of every level attach a standard normal label $\xi_Q$, all labels being independent. The weight of a site $v$ is
+\begin{equation}\label{eq:field}
+X_n(v)=\sum_{k=0}^{n-1}\xi_{Q_k(v)},
+\end{equation}
+where $Q_k(v)$ is the box of level $k$ containing $v$. \phantomsection\label{nt:path}A directed path $\pi$ starts at $(0,\ldots,0)$, ends at $(N-1,\ldots,N-1)$ and raises one coordinate by one at each step. We study
+\begin{equation}\label{eq:L}
+L_n^{(d)}=\max_\pi\sum_{v\in\pi}X_n(v),\qquad L_n=L_n^{(2)} .
+\end{equation}
+The field $X_n$ is the Gaussian branching random walk indexed by the dyadic tree, the simplest hierarchical model of the two-dimensional Gaussian free field when $d=2$; see the survey~\cite{Zeitouni}. Its largest value is of order $n$, while a fixed site has weight of order $\sqrt n$. Since a path has $d(N-1)+1$ sites, $L_n^{(d)}$ is at most of order $Nn$, and the question is which power of $n$ is attained.
+
+Ganguly, Ginsburg and Nam~\cite[Theorem~3 and Section~7]{GGN} proved that $L_n^{(d)}\ge c\,Nn^{1/2}/\log n$ with high probability, for a field that includes the labels of the single sites, and wrote that their results raise the question of the sharp logarithmic correction factors, $n$ being the logarithm of the side length. Ganguly, Ginsburg and Jing~\cite[Section~1.5]{GGJ} consider the field \eqref{eq:field} and state that, while the precise exponent of $n$ is unknown, it is not unreasonable to speculate that the lower bound is sharp. The following theorem gives the exponent in the plane. \phantomsection\label{nt:const}Logarithms are natural unless a base is shown, and $c,C$ denote positive absolute constants that may change from line to line.
+
+\begin{theorem}\label{thm:main}
+Let $d=2$. Then
+\begin{equation}\label{eq:lower}
+\mathbb E L_n\ge 2^{-11}\,N n^{3/4}\qquad(n\ge21)
+\end{equation}
+and
+\begin{equation}\label{eq:upper}
+\mathbb E L_n\le C\,N n^{3/4}(\log n)^{3/4}\qquad(n\ge2).
+\end{equation}
+Consequently, for any joint construction of the fields $X_n$, $n\ge1$, almost surely as $n\to\infty$,
+\[
+\frac{L_n}{\mathbb E L_n}\longrightarrow1
+\qquad\text{and}\qquad
+\frac{\log\max\{1,L_n/2^n\}}{\log n}\longrightarrow\frac34 .
+\]
+\end{theorem}
+
+The lower bound passes to all dimensions, because a two-dimensional coordinate plane carries a planar branching random walk. It also contradicts a conjecture made in support of the exponent $1/2$. In \cite[Section~1.5]{GGJ} the authors find it not unnatural to conjecture that \phantomsection\label{nt:gamma}for every $\gamma>1/2$ there is $\beta>0$ such that the largest number of sites of weight at least $n^\gamma$ on a directed path is at most $2^ne^{-n^\beta}$, and they note that this would make the lower bound sharp up to factors smaller than any power of $n$. Their words are ``points of value $n^{\gamma}$'', which we read as sites of weight at least $n^\gamma$.
+
+\begin{theorem}\label{thm:thick}
+Let $d\ge2$ and $n\ge21$. Then $\mathbb E L_n^{(d)}\ge2^{-11}Nn^{3/4}$. Moreover there are constants $c_d,c_d'>0$ such that, with probability at least $1-4e^{-c_d'n}$, some directed path contains at least $c_dNn^{-1/4}$ sites $v$ with $X_n(v)\ge c_dn^{3/4}$.
+\end{theorem}
+
+Thus the conjecture fails for $1/2<\gamma<3/4$. Indeed $c_dn^{3/4}\ge n^\gamma$ for large $n$, so with probability tending to one some directed path has at least $c_dNn^{-1/4}$ sites of weight at least $n^\gamma$, and this is more than $2^ne^{-n^\beta}$ for every fixed $\beta>0$ and large $n$. On such a path the number of these sites is smaller than the number of all sites by a factor of order at most $n^{1/4}$. In \cref{sec:open} we ask whether the conjecture holds for $\gamma\ge3/4$.
+
+\begin{remark}\label{rem:single}
+The field of~\cite{GGN} is $X_n(v)+\xi_v$, where the $\xi_v$ are further independent standard normal labels of the sites. For $d=2$ there are at most $4^{N}$ directed paths, and the sum of the $\xi_v$ along a path has variance at most $2N$. The maximum over $M$ centered normal variables of variance at most $\sigma^2$ has mean at most $\sigma\sqrt{2\log M}$, so the two passage times differ in mean by at most $2\sqrt{2\log2}\,N$. Hence \cref{thm:main} holds for that field as well, with another constant $C$ in \eqref{eq:upper}. The lower bound \eqref{eq:lower} holds unchanged, because the optimal path for $X_n$ does not depend on the additional labels, which therefore have mean zero on it. The limits follow as in \cref{sec:conc}, since the additional labels add at most $2N$ to the left side of \eqref{eq:norm}. In terms of the side length $N$ the theorem says that the mean is $N(\log N)^{3/4}$ up to a factor of order at most $(\log\log N)^{3/4}$, in place of the lower bound $N(\log N)^{1/2}/\log\log N$ of \cite[Theorem~3]{GGN}.
+\end{remark}
+
+\subsection*{Related results}
+The power $3/4$ of a logarithm is known in several planar problems with independent noise. Leighton and Shor~\cite{LS} proved that the minimax matching distance between $N^2$ random points and a grid in a square of side $N$ is of order $(\log N)^{3/4}$; Talagrand gives a proof by chaining~\cite[Section~4.7]{Talagrand}. Ding and Wirth~\cite{DW} use such bounds for the correlation length of the random field Ising model. Otto, Palmieri and Wagner~\cite{OPW} and Otto and Palmieri~\cite{OP} study curves that maximize the integral of white noise over the subgraph minus the Dirichlet energy, and \cite[Section~2]{OP} explains the exponent $3/4$ through this problem. The action itself grows like a constant times the logarithm of the length~\cite[Theorem~1]{OP}.
+
+For last passage percolation with \phantomsection\label{nt:alpha}independent weights whose tail is $x^{-\alpha}$, Hambly and Martin~\cite{HM} treated $\alpha<2$. At the critical value $\alpha=2$, Ganguly, Ginsburg and Nam~\cite[Theorem~1]{GGN} proved a lower bound of order $N(\log N)^{3/4}/\log\log N$. Baslingker, Spivak and Vir\'ag~\cite{BSV1} determined the order of the mean for all distributions of nonnegative weights. In the plane the mean divided by $N$ converges to a limit comparable to $\bigl(\int_0^\infty\nu(x,\infty)^{2/3}x^{1/3}\,dx\bigr)^{3/4}$, \phantomsection\label{nt:nu}where $\nu$ is the law of a weight~\cite[Theorem~1]{BSV1}, and for critical tails it has order $N(\log N)^{3/4}$~\cite[Theorem~5]{BSV1}. The same authors extend this to greedy lattice animals~\cite{BSV2}, a model that goes back to Cox, Gandolfi, Griffin and Kesten~\cite{CGGK} and Martin~\cite{Martin}. In all these results the noise is independent from site to site. In the branching random walk the label of a box is shared by all its sites, so a path must spend a long time in a box to profit from it. For this reason \cite{GGN} obtains a smaller exponent for the branching random walk than for critical tails and comments on the difference in \cite[Section~2 and Remark~7.3]{GGN}. By \cref{thm:main} the two planar models have the same exponent.
+
+Paths through sites of large weight in high dimension are studied by Ding, Gwynne and Zhuang~\cite{DGZ}. The analogous question for directed paths is close to directed fractal percolation. Chayes, Pemantle and Peres~\cite{CPP} proved that there is no directed fractal percolation in zero area, \cite{GGJ} gives quantitative bounds, and further results on the largest number of retained sites on a directed path are in \cite{ShmGrowth,ShmPower}.
+
+For paths that need not be directed, Ding and Goswami~\cite{DG17} study first passage percolation in which the weight of a site is the exponential of $\zeta$ times the value of a planar branching random walk at the site, \phantomsection\label{nt:zeta}where $\zeta>0$ is a small fixed parameter. They prove that the expected distance between the left and right sides of a box of side $N$ is at most of order $N^{1-\zeta^2/10}$. In~\cite{DG19} they prove for the discrete planar Gaussian free field in a box of side $N$ that the expected distance between two points away from the boundary is at most $N^{1-c\zeta^{4/3}/\log\zeta^{-1}}$ for large $N$, again for small fixed $\zeta$, with analogous bounds in the continuum. In both papers a crossing on a larger scale is built from crossings on a smaller scale by switching between two layers of them, according to Gaussian variables of the larger scale. In~\cite{DG17} the pieces that join the two layers are vertical. The improvement in~\cite{DG19} comes from joining pieces of small slope, which add little length, and a model computation in~\cite[Section~2]{DG19} gives the best horizontal extent of such a piece as $\zeta^{-2/3}$ times the distance between the layers, up to a constant. The construction in \cref{sec:lower} rests on the same observation. The results of~\cite{DG17,DG19} concern a fixed parameter and paths that need not be directed, and they do not bound $L_n$.
+
+\subsection*{Outline of the proof}
+\leavevmode\phantomsection\label{nt:outline}A path is compared with its chords on intervals of decreasing length. On a fixed level with boxes of side $r$, suppose that the path is changed on an interval of length $D$ by a change of slope $a$. This moves it by about $aD$, so it meets other boxes only if $D$ is about $r/a$ or more. The labels met on such an interval have a sum of order $r\sqrt{D/r}$, and a choice between two routes gains this amount. Over the whole length the gain is $N\sqrt{r/D}=N\sqrt a$ on each level. The squares of the slope changes on different levels add up, and since the slopes are bounded, $n$ levels can each have a slope change of order $n^{-1/2}$. The total gain is $n\cdot Nn^{-1/4}=Nn^{3/4}$.
+
+In \cref{sec:lower} we make the choices one level after the other, by the sign of the sum of the labels in a set of boxes that is met for one choice and avoided for the other. Choosing the better of two routes on successive scales is also the method of~\cite{GGN}; there the two routes consist of pieces of slope $0$, $1$ and $\infty$, and the scales have to be separated. Switching between routes along pieces of small slope was introduced by Ding and Goswami~\cite{DG19} for first passage percolation; here small slope changes allow a fixed proportion of all levels to be used. The same balance, a gain proportional to the square root of the slope parameter on each level against a loss proportional to its square, occurs for independent weights in the proof of the lower bound in \cite[Theorem~5]{BSV1}.
+
+In \cref{sec:upper} the upper bound follows from a union bound over monotone lists of box rows. The sum of the squared relative slope changes is controlled by a convex function of the slope (\cref{lem:energy}), and this controls the variance of the change of the label sum under each refinement of the chords (\cref{lem:var}). The bound is largest when the chords are longer than the box side by a factor of about $\sqrt n$, up to a logarithm. This is also the ratio used in the lower bound.
+
+\section{Concentration and consequences of the bounds on the mean}\label{sec:conc}
+
+For a directed path $\pi$ \phantomsection\label{nt:visits}let $c_Q=c_Q(\pi)$ be the number of its sites in the box $Q$. The coordinate sum grows by one at each step and takes at most $dr_k$ values on a box of side $r_k$, so $c_Q\le dr_k$. The numbers $c_Q$ over the boxes of one level add up to $d(N-1)+1\le dN$. Therefore
+\begin{equation}\label{eq:norm}
+\sum_Qc_Q^2\le\sum_{k=0}^{n-1}dr_k\cdot dN\le2d^2N^2 .
+\end{equation}
+Hence $L_n^{(d)}$ is a maximum of linear forms $\sum_Qc_Q\xi_Q$ in the labels whose coefficient vectors have norm at most $\sqrt2\,dN$. By the Borell--TIS inequality~\cite[Theorem~2.1.1]{AT},
+\begin{equation}\label{eq:conc}
+\mathbb P\bigl(|L_n^{(d)}-\mathbb E L_n^{(d)}|\ge u\bigr)\le2\exp\Bigl(-\frac{u^2}{4d^2N^2}\Bigr)\qquad(u>0).
+\end{equation}
+This is the argument of \cite[Theorem~4]{GGN}, where it is also shown that the fluctuations are of order $N$.
+
+\begin{proof}[Proof of the limits in \cref{thm:main} from \eqref{eq:lower} and \eqref{eq:upper}]
+\phantomsection\label{nt:eps}For $\varepsilon>0$ and $n\ge21$, \eqref{eq:conc} with $u=\varepsilon\,\mathbb E L_n$ and \eqref{eq:lower} give
+\[
+\mathbb P\bigl(|L_n/\mathbb E L_n-1|\ge\varepsilon\bigr)\le2\exp\bigl(-2^{-26}\varepsilon^2n^{3/2}\bigr).
+\]
+The right side is summable in $n$, so $L_n/\mathbb E L_n\to1$ almost surely by the Borel--Cantelli lemma, for any joint law of the fields. By \eqref{eq:lower} and \eqref{eq:upper} the logarithm of $\mathbb E L_n/N$ is $(3/4+o(1))\log n$. This gives the second limit.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:thick} from \eqref{eq:lower}]
+Consider the sites whose coordinates after the second are zero. The boxes of level $k$ that meet this plane cut it into squares of side $r_k$, and their labels are independent. So the weights on the plane form a planar branching random walk. Take the optimal path in this plane from the origin to the site with first two coordinates $N-1$, chosen by a fixed rule in case of ties, and continue it by raising the remaining coordinates to $N-1$ in a fixed order. The continuation does not depend on the labels, so its weight has mean zero. Hence $\mathbb E L_n^{(d)}\ge\mathbb E L_n^{(2)}$, and \eqref{eq:lower} gives the first claim.
+
+By \eqref{eq:conc} with $u=\frac12\mathbb E L_n^{(d)}$, outside an event of probability at most $2\exp(-2^{-26}d^{-2}n^{3/2})$ we have $L_n^{(d)}\ge2^{-12}Nn^{3/4}$. There are $2^{dn}$ sites and each weight has variance $n$, so
+\[
+\mathbb P\Bigl(\max_vX_n(v)>dn\Bigr)\le2^{dn}e^{-d^2n/2}=e^{-d(d/2-\log2)n},
+\]
+and $d/2>\log2$. \phantomsection\label{nt:Knum}Let $\kappa=2^{-13}/d$, and let $K_0$ be the number of sites on the optimal path with weight at least $\kappa n^{3/4}$. The path has at most $dN$ sites, so outside both events
+\[
+2^{-12}Nn^{3/4}\le L_n^{(d)}\le dN\cdot\kappa n^{3/4}+K_0\,dn=2^{-13}Nn^{3/4}+K_0\,dn .
+\]
+Thus $K_0\ge\kappa Nn^{-1/4}$. We take $c_d=\kappa$ and $c_d'$ small enough.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+From here on $d=2$, and \phantomsection\label{nt:il}we write a site as $(i,l)$ with column $i$ and row $l$. In this section we prove \eqref{eq:lower}. Let $n\ge21$.
+
+\subsection{A family of paths}\label{sec:tents}
+\leavevmode\phantomsection\label{nt:Ba}Let $B=2^b$ be the least power of two with $B\ge128\sqrt n$, and put $a=16/B$. Thus $B<256\sqrt n$, $a\le1/8$ and $a^2\le1/(64n)$. \phantomsection\label{nt:gen}We use the levels $k=b+4j\le n-1$ with $j=0,1,2,\ldots$, and call $j$ the generation. In generation $j$ we write
+\[
+D=N16^{-j},\qquad r=r_k=\frac DB .
+\]
+Then $r\ge2$, and $D/4$ is a multiple of $r$. The number of generations is at least $(n-b)/4$. Since $b<8+\frac12\log_2n\le n/2$ for $n\ge21$, there are at least $n/8$ and at most $n$ generations.
+
+\phantomsection\label{nt:tent}Start with the function $g(x)=x$ on $[0,N]$. At the start of generation $j$ the current function $g$ is affine on each interval $I=[p,p+D]$ of the partition of $[0,N]$ into intervals of length $D$. Call $I$ \textit{active} if the slope of $g$ on $I$ differs from $1$ by at most $1/2$. To $g$ add, on every active interval, the function
+\begin{equation}\label{eq:tent}
+\sigma_I\,a\min(x-p,\;p+D-x),\qquad\sigma_I\in\{-1,1\},
+\end{equation}
+and change nothing on the other intervals. The signs are chosen below. The next partition contains the midpoints $p+D/2$, so the changed function is affine on its intervals. \phantomsection\label{nt:H}Let $H$ be the function after the last generation. All slopes stay in $[1/2-a,3/2+a]\subset[3/8,13/8]$, and $H(0)=0$, $H(N)=N$.
+
+On an active interval the derivative is changed by $a$ on one half and by $-a$ on the other. So $\int_I(g'-1)^2\,dx$ grows by exactly $a^2D$, and at every stage
+\begin{equation}\label{eq:active}
+\int_0^N(g'-1)^2\,dx\le n\,a^2N\le\frac N{64}.
+\end{equation}
+Since $(g'-1)^2>1/4$ on intervals that are not active, their total length is at most $N/16$ in every generation, for every choice of the signs.
+
+\phantomsection\label{nt:f}Put $f_i=\min(N-1,\lfloor H(i)\rfloor)$ for $0\le i\le N$. The sequence $f_i$ is nondecreasing with $f_0=0$ and $f_N=N-1$. The path visits in column $i$ the rows $f_i,f_i+1,\ldots,f_{i+1}$ and then steps to column $i+1$. This is a directed path from $(0,0)$ to $(N-1,N-1)$.
+
+\subsection{Boxes that detect a sign}\label{sec:detect}
+Fix a generation $j$ with its $D$, $r$ and $k$, an active interval $I=[p,p+D]$, and let $g$ be the function at the start of generation $j$. \phantomsection\label{nt:SI}Consider the $B/2$ box columns $[t,t+r)$ contained in the middle half $[p+D/4,p+3D/4]$ of $I$. Let $\mathcal S_I$ be the set of boxes of level $k$ in these columns whose lowest row $l_0$ satisfies
+\begin{equation}\label{eq:band}
+g(t)<l_0\le g(t)+11r .
+\end{equation}
+There are at most $11$ such boxes in a column, \phantomsection\label{nt:MI}so their number $M_I$ is at most $11B/2$. See \cref{fig:tent}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.92cm,every node/.style={font=\small}]
+\foreach \x/\y in {2/2,2/3,3/2,3/3,3/4,4/3,4/4,5/3,5/4,5/5} \fill[gray!28] (\x,\y) rectangle (\x+1,\y+1);
+\foreach \x in {0,1,...,8} \draw[gray!70,very thin] (\x,0)--(\x,6);
+\foreach \y in {0,1,...,6} \draw[gray!70,very thin] (0,\y)--(8,\y);
+\draw[dashed] (0,0)--(8,4);
+\draw[very thick] (0,0)--(4,4)--(8,4);
+\draw[thick,densely dotted] (0,0)--(4,0)--(8,4);
+\draw[<->] (0,-0.45)--(8,-0.45) node[midway,below] {$I$, of length $D=Br$};
+\draw[<->] (2,6.3)--(6,6.3) node[midway,above] {middle half};
+\draw[<->] (8.25,5)--(8.25,6) node[midway,right] {$r$};
+\node[fill=white,inner sep=1.5pt] at (1.25,2.35) {$\sigma_I=1$};
+\node[fill=white,inner sep=1.5pt] at (6.65,1.5) {$\sigma_I=-1$};
+\node[fill=white,inner sep=1.5pt] at (1.45,0.32) {$g$};
+\node[fill=white,inner sep=1.5pt] at (4.5,5.5) {$\mathcal S_I$};
+\end{tikzpicture}
+\caption{The two choices on an active interval. The dashed line is $g$, the solid line is the function for $\sigma_I=1$ and the dotted line is the function for $\sigma_I=-1$. In the middle half the path for $\sigma_I=1$ stays in the shaded boxes $\mathcal S_I$ and the path for $\sigma_I=-1$ avoids them, whatever is chosen in later generations. The drawing is not to scale; in the proof $B\ge128\sqrt n$ and the tent has slope $16/B$.}
+\label{fig:tent}
+\end{figure}
+
+\begin{lemma}\label{lem:detect}
+If $\sigma_I=1$, then all sites of the final path in the columns of the middle half of $I$ lie in boxes of $\mathcal S_I$; there are at least $D/2$ of them. If $\sigma_I=-1$, then the final path has no site in a box of $\mathcal S_I$. Both statements hold for every choice of the signs in later generations and on other intervals. In particular $M_I\ge1$.
+\end{lemma}
+\begin{proof}
+On the middle half the function $a\min(x-p,p+D-x)$ lies between $aD/4=4r$ and $aD/2=8r$. \phantomsection\label{nt:eta}The tents of generation $j+\eta$, $\eta\ge1$, are at most $aD16^{-\eta}/2=8r16^{-\eta}$ high, so all later generations change the function by at most $\sum_{\eta\ge1}8r16^{-\eta}=8r/15$. On $[t,t+r]$ we have $0\le g(x)-g(t)\le3r/2$. Finally \phantomsection\label{nt:w}$w-1\le\min(N-1,\lfloor w\rfloor)\le w$ for every real number $w\in[0,N]$.
+
+Let $\sigma_I=1$. The rows visited in the columns $t,\ldots,t+r-1$ lie between $f_t$ and $f_{t+r}$, and
+\begin{align*}
+f_t&\ge g(t)+\Bigl(4-\frac8{15}\Bigr)r-1>g(t)+2r,\\
+f_{t+r}&\le g(t)+\Bigl(\frac32+8+\frac8{15}\Bigr)r<g(t)+11r,
+\end{align*}
+where the first line uses $r\ge2$. If $l$ is a visited row, the lowest row $l_0$ of its box satisfies $l-r<l_0\le l$, and \eqref{eq:band} follows. Every column contains a visited site, and there are $D/2$ columns in the middle half.
+
+Let $\sigma_I=-1$. Then $f_{t+r}\le g(t)+(\frac32-4+\frac8{15})r<g(t)$. All visited rows in these columns are below $g(t)$, so none of their boxes satisfies \eqref{eq:band}. Since the choice $\sigma_I=1$ is possible and leads to a path in the grid, $\mathcal S_I$ is not empty.
+\end{proof}
+
+\subsection{Choice of the signs}\label{sec:signs}
+Go through the generations in order. In generation $j$ let $\sigma_I$ be the sign of $\sum_{Q\in\mathcal S_I}\xi_Q$, for every active $I$. The active intervals and the sets $\mathcal S_I$ of generation $j$ depend only on the signs of the earlier generations, that is, on labels of earlier levels. \phantomsection\label{nt:Fj}Let $\mathcal F_j$ be the $\sigma$-algebra generated by the labels of the levels used before generation $j$. Given $\mathcal F_j$, the sets $\mathcal S_I$ are fixed and pairwise disjoint, since they lie in different columns, and the sums are independent centered normal variables with variances $M_I$. The signs are therefore independent and fair.
+
+Let $k$ be the level of generation $j$. Condition on $\mathcal F_j$, on the signs of generation $j$ and on all labels of later levels. This determines the path. The labels of level $k$ enter only through the signs. By symmetry within $\mathcal S_I$, \phantomsection\label{nt:pinum}each label in $\mathcal S_I$ has conditional mean
+\[
+\frac{\sigma_I}{M_I}\,\mathbb E\Bigl[\Bigl|\sum_{Q\in\mathcal S_I}\xi_Q\Bigr|\,\Big|\,\mathcal F_j\Bigr]=\sigma_I\sqrt{\frac2{\pi M_I}},
+\]
+and the labels of level $k$ outside all sets $\mathcal S_I$ have conditional mean zero. By \cref{lem:detect} the path has at least $D/2$ sites in $\mathcal S_I$ if $\sigma_I=1$ and none if $\sigma_I=-1$. Given $\mathcal F_j$, the expected contribution of level $k$ to the weight of the path is thus at least
+\[
+\sum_{I\text{ active}}\frac12\cdot\frac D2\sqrt{\frac2{\pi M_I}}
+\ge\frac{15N}{16}\cdot\frac14\cdot\frac2{\sqrt{11\pi B}}=\frac{15N}{32\sqrt{11\pi B}},
+\]
+because the active intervals have total length at least $15N/16$ and $M_I\le11B/2$. The labels of the levels that are not used are independent of the path and contribute zero in the mean. Summing over at least $n/8$ generations and using $\sqrt B<16n^{1/4}$, we find
+\[
+\mathbb E L_n\ge\frac n8\cdot\frac{15N}{32\cdot16\,n^{1/4}\sqrt{11\pi}}=\frac{15}{4096\sqrt{11\pi}}\,Nn^{3/4}>2^{-11}Nn^{3/4}.
+\]
+This is \eqref{eq:lower}. \qed
+
+\section{The upper bound}\label{sec:upper}
+
+We prove \eqref{eq:upper}. Since $\mathbb E L_n$ is finite for each $n$, we may assume that $n$ is sufficiently large.
+
+\subsection{Reduction to monotone lists}\label{sec:lists}
+\leavevmode\phantomsection\label{nt:y}Every site of a directed path except the last starts one step. For each column $i\le N-2$ there is exactly one horizontal step that starts in it, at a site $(i,y_i)$, and $y_0\le y_1\le\cdots\le y_{N-2}$. The starting sites of the vertical steps have the same description with rows and columns exchanged. Extend both lists to index $N-1$ by repeating the last entry. \phantomsection\label{nt:UW}With
+\[
+U=\max_v|X_n(v)|,\qquad W=\max_Q|\xi_Q|,
+\]
+the two added terms and the last site of the path contribute at most $3U$. The transposed field has the same law as $X_n$. \phantomsection\label{nt:G}Hence
+\begin{equation}\label{eq:red}
+\mathbb E L_n\le2\,\mathbb E\mathcal G+3\,\mathbb E U,\qquad
+\mathcal G=\sup_y\Bigl|\sum_{i=0}^{N-1}X_n(i,y_i)\Bigr|,
+\end{equation}
+where $y$ runs over all nondecreasing lists of integers $0\le y_0\le\cdots\le y_{N-1}\le N-1$. We also put $y_N=y_{N-1}$. The maximum of the absolute values of $M$ centered normal variables with variances at most $\sigma^2$ has mean at most $\sigma\sqrt{2\log(2M)}$. There are at most $N^2$ sites and at most $N^2$ boxes, so
+\begin{equation}\label{eq:UW}
+\mathbb E W\le C\sqrt n,\qquad\mathbb E U\le Cn .
+\end{equation}
+
+\phantomsection\label{nt:TA}Let $T=\lceil\log_2n\rceil$ and $A=2^T$, so that $n\le A<2n$, and let $n$ be so large that $2T\le n$. The levels $k$ outside $[T,n-T]$ contribute at most $2TNW$ to the sum in $\mathcal G$. \phantomsection\label{nt:Kh}For $T\le k\le n-T$ write $r=r_k$ and
+\[
+K=\frac Nr=2^k,\qquad h=\frac rA .
+\]
+Then $h$ is a positive integer. In each group of $h$ consecutive columns that starts at a multiple of $h$, replace the heights $y_i$ by the first height of the group. A group lies in one box column. The box row $\lfloor y_i/r\rfloor$ changes at most $K-1$ times along the list, so at most $(K-1)h\le N/A$ terms of level $k$ change, each by at most $2W$. Over all levels the error is at most $2nNW/A\le2NW$.
+
+Let \phantomsection\label{nt:Z}$x$ run through the multiples of $h$ in $[0,N)$, which we call the sample points. For a list $z=(z(x))$ of box rows put
+\begin{equation}\label{eq:Z}
+Z_k(z)=h\sum_x\xi_{k,\lfloor x/r\rfloor,z(x)},
+\end{equation}
+\phantomsection\label{nt:xi}where $\xi_{k,u,v}$ is the label of the box of level $k$ in box column $u$ and box row $v$. We have shown that
+\begin{equation}\label{eq:G}
+\mathcal G\le(2T+2)NW+\sup_y\Bigl|\sum_{k=T}^{n-T}Z_k\bigl(\lfloor y/r_k\rfloor\bigr)\Bigr|,
+\end{equation}
+where $\lfloor y/r_k\rfloor$ stands for the list $x\mapsto\lfloor y_x/r_k\rfloor$.
+
+\subsection{Approximation by chords}\label{sec:codes}
+\leavevmode\phantomsection\label{nt:mq}Fix $k\in[T,n-T]$. For $0\le j\le2T$ let
+\begin{equation}\label{eq:mq}
+m=Ar2^{-j},\qquad q=\frac mr=A2^{-j},
+\end{equation}
+so that $m$ decreases from $Ar$ to $h$ and $q$ from $A$ to $1/A$. \phantomsection\label{nt:coarse}Divide $[0,N]$ into \textit{coarse intervals} $[p_0,p_0+Ar]$ of length $Ar$ and these into intervals $[p,p+m]$. The \textit{rise} of a coarse interval is $y_{p_0+Ar}-y_{p_0}$. A sample point $x$ is assigned to the interval with $p\le x<p+m$. \phantomsection\label{nt:code}The list $z_{k,j}$ of box rows is defined at the sample points as follows.
+\begin{itemize}
+\item On a coarse interval of rise less than $r$, put $z_{k,j}(x)=\lfloor y_x/r\rfloor$ for every $j$.
+\item On the other coarse intervals let $z_{k,j}(x)$ be the integer part of $\ell(x)/r$, \phantomsection\label{nt:chord}where $\ell$ is the chord of $y$ on the interval $[p,p+m]$ to which $x$ is assigned, that is, the affine function with $\ell(p)=y_p$ and $\ell(p+m)=y_{p+m}$.
+\end{itemize}
+The lists $z_{k,j}$ are nondecreasing. For $j=2T$ we have $m=h$ and $z_{k,2T}=\lfloor y/r\rfloor$.
+
+\begin{lemma}\label{lem:count}
+\phantomsection\label{nt:Lambda}Put $\Lambda=\Lambda_{k,j}=N/\max(m,r)$. As $y$ varies, the number of different lists $z_{k,j}$ is at most $\exp(C\Lambda\log A)$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:binom}We use $\binom{\mu}{\omega}\le(e\mu/\omega)^\omega$ for integers $1\le\omega\le\mu$. If $m\le r$, then $\Lambda=K$. The $KA$ sample points carry a nondecreasing list with values in $\{0,\ldots,K-1\}$, and there are at most $\binom{KA+K}{K}\le(e(A+1))^K$ of these.
+
+Let $m>r$. The rows $\lfloor y_p/r\rfloor$ at the $\Lambda+1$ endpoints of the intervals of length $m$ form a nondecreasing list, with at most $\binom{K+\Lambda+1}{\Lambda+1}$ possibilities. Since $K/\Lambda=q\le A$, this is at most $\exp(C\Lambda\log A)$. It remains to count, for given rows at the endpoints, the restrictions of $z_{k,j}$ to one interval $[p,p+m]$, which contains $m/h\le A^2$ sample points. On a coarse interval of rise less than $r$ the row changes at most once, which leaves at most $A^2+1$ restrictions. In the other case write $y_p/r=u_0+\alpha_0$ and $y_{p+m}/r=u_1+\alpha_1$ with integers $u_0,u_1$ and $\alpha_0,\alpha_1\in[0,1)$. \phantomsection\label{nt:theta}At the sample point $x=p+\theta m$ we have
+\[
+\frac{\ell(x)}r=(1-\theta)u_0+\theta u_1+(1-\theta)\alpha_0+\theta\alpha_1 .
+\]
+The last two terms have sum in $[0,1)$, so the integer part takes one of two values, and which one is decided by the side of one line in the $(\alpha_0,\alpha_1)$ plane. The at most $A^2$ lines for the different $x$ divide the unit square into at most $1+A^2+A^4$ regions. A pair $(\alpha_0,\alpha_1)$ on some of the lines gives the same integer parts as the pair obtained by adding the same small positive number to both entries, so every restriction occurs in an open region. Hence each of the $\Lambda$ intervals has at most $A^C$ restrictions, which gives the claim.
+\end{proof}
+
+\subsection{Slopes}\label{sec:slopes}
+\leavevmode\phantomsection\label{nt:slope}For a dyadic interval $I=[p,p+|I|]\subset[0,N]$ with integer endpoints let $s_I=(y_{p+|I|}-y_p)/|I|$ be the slope of the list on $I$. If $|I|\ge2$ and $s_I>0$, the slopes on the two halves of $I$ are $s_I(1-d_I)$ and $s_I(1+d_I)$ in some order, with $0\le d_I\le1$. If $s_I=0$ we put $d_I=0$. \phantomsection\label{nt:moderate}Let $\delta=A^{-2}$. We call $I$ \textit{moderate} if $\delta\le s_I\le A^2$, \textit{steep} if $s_I>A^2$ and \textit{flat} if $s_I<\delta$.
+
+\begin{lemma}\label{lem:energy}
+For every list $y$, with sums over dyadic intervals $I\subset[0,N]$ of length at least two,
+\[
+\sum_{I\text{ moderate}}|I|(1+s_I)d_I^2+\sum_{I\text{ steep}}|I|\le CN\log A .
+\]
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:phi}Let $\phi(s)=(s+\delta-1)\log(s+\delta)$ for $0\le s\le2A^2$, and let $\phi$ continue along its tangent for $s>2A^2$. Then $\phi\ge0$, and $\phi$ is convex because $\phi''(s)=(s+\delta)^{-1}+(s+\delta)^{-2}$ on $[0,2A^2]$. Moreover $\phi(s)\le C(1+s)\log A$ for all $s\ge0$.
+
+Let $I$ be moderate. For $0<s\le2s_I$ we have $s+\delta\le3s_I$ and thus $\phi''(s)\ge\frac1{3s_I}+\frac1{9s_I^2}$. By Taylor's formula
+\[
+\frac{\phi(s_I(1-d_I))+\phi(s_I(1+d_I))}2-\phi(s_I)\ge\frac{s_I^2d_I^2}2\Bigl(\frac1{3s_I}+\frac1{9s_I^2}\Bigr)\ge\frac{(1+s_I)d_I^2}{18}.
+\]
+For the other intervals the left side is at least $0$ by convexity. Multiply by $|I|$ and sum over all dyadic $I$ with $|I|\ge2$. The left side telescopes to $\sum_{|I|=1}\phi(s_I)-N\phi(s_{[0,N]})$, which is at most $CN\log A$ because $\sum_{|I|=1}s_I\le N$. This bounds the first sum. For the second, the steep intervals of one length have total length at most $N/A^2$, there are $n$ lengths, and $n\le A$.
+\end{proof}
+
+For fixed $j$ and different levels $k$ the intervals of length $m=Ar_k2^{-j}$ have different lengths, so the lemma can be summed over the levels at no cost.
+
+\phantomsection\label{nt:ES}Let $0\le j<2T$. Let $\mathcal I_{k,j}$ be the set of intervals of length $m$ in coarse intervals of rise at least $r$. Put
+\[
+E_{k,j}=\sum_{\substack{I\in\mathcal I_{k,j}\\\text{moderate}}}|I|(1+s_I)d_I^2,\qquad
+S_{k,j}=\sum_{\substack{I\in\mathcal I_{k,j}\\\text{steep or flat}}}|I| .
+\]
+
+\begin{lemma}\label{lem:sums}
+For every list $y$ and every $0\le j<2T$,
+\[
+\sum_{k=T}^{n-T}E_{k,j}\le CN\log A,\qquad\sum_{k=T}^{n-T}S_{k,j}\le CTN\log A .
+\]
+\end{lemma}
+\begin{proof}
+The first bound and the part of the second that comes from steep intervals follow from \cref{lem:energy}. Let $I\in\mathcal I_{k,j}$ be flat, \phantomsection\label{nt:chain}and let $I_0\supset I_1\supset\cdots\supset I_j=I$ be the dyadic intervals between the coarse interval $I_0$ containing $I$ and $I$ itself. We have $s_{I_0}\ge r/(Ar)=1/A>\delta$. We claim that some $I_i$ with $i<j$ is steep or is moderate with $d_{I_i}\ge1-1/\sqrt2$. Suppose not, and let $I_i$ be the first flat interval of the chain. The intervals before it are moderate, and each slope in the chain up to $I_i$ is more than $1/\sqrt2$ times the preceding one. Hence $s_{I_i}>A^{-1}2^{-i/2}\ge A^{-1}2^{-T}=\delta$, a contradiction.
+
+So $I$ has \phantomsection\label{nt:J}an ancestor $J$, at some distance from $1$ to $2T$ in the dyadic tree, that is steep or satisfies $1\le C(1+s_J)d_J^2$. For a fixed distance the descendants $I$ of a given $J$ have total length at most $|J|$, and the lengths $|J|$ for different $k$ are different. By \cref{lem:energy} the total length of the flat intervals with such an ancestor at this distance, over all $k$, is at most $CN\log A$. Summing over the distances gives the claim.
+\end{proof}
+
+\subsection{The variance of one refinement}\label{sec:var}
+
+\begin{lemma}\label{lem:var}
+\phantomsection\label{nt:V}Let $0\le j<2T$ and let $V_{k,j}$ be the variance of $Z_k(z_{k,j+1})-Z_k(z_{k,j})$ for the fixed lists obtained from $y$. Then
+\begin{equation}\label{eq:var1}
+\Lambda_{k,j}V_{k,j}\le16\,qN\,E_{k,j}+16\,\frac{N^2}{A^2}+4N\,S_{k,j}
+\end{equation}
+and
+\begin{equation}\label{eq:var2}
+\Lambda_{k,j}V_{k,j}\le\frac{2N^2}{\max(1,q)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:zz}Write $z=z_{k,j}$ and $z'=z_{k,j+1}$, and let $\mathbf 1\{\cdot\}$ be the indicator of a condition. The coefficient of $\xi_{k,u,v}$ in the difference is
+\[
+c_{u,v}=h\sum_{x\in[ur,(u+1)r)}\bigl(\mathbf 1\{z'(x)=v\}-\mathbf 1\{z(x)=v\}\bigr),
+\]
+and $V_{k,j}=\sum_{u,v}c_{u,v}^2$. A box column contains $r/h$ sample points, so $|c_{u,v}|\le r$. Also $\sum_{u,v}|c_{u,v}|\le2N$. Hence $V_{k,j}\le2rN$, and \eqref{eq:var2} follows since $\Lambda_{k,j}r=N/\max(1,q)$.
+
+The lists $z$ and $z'$ agree on coarse intervals of rise less than $r$. \phantomsection\label{nt:split}Split $c_{u,v}=c'_{u,v}+c''_{u,v}$, where $c'$ contains the sample points in the moderate intervals of $\mathcal I_{k,j}$ and $c''$ those in the steep and flat ones. Again $|c''_{u,v}|\le r$, and $\sum_{u,v}|c''_{u,v}|\le2S_{k,j}$. Thus $\sum(c'')^2\le2rS_{k,j}$.
+
+For $c'$ we follow the multiples of $r$, which separate the box rows. \phantomsection\label{nt:tau}Let $\tau=vr$ with $1\le v\le K-1$, and call $\tau$ a \textit{threshold}. Suppose that exactly one of $z(x)\ge v$ and $z'(x)\ge v$ holds at a sample point $x$ in an interval $I=[p,p+m]\in\mathcal I_{k,j}$. Let $\ell$ be the chord on $I$, and let $\ell'$ be the function formed by the chords on the two halves of $I$. Both have values in $[y_p,y_{p+m}]$, and one of $\ell(x)$, $\ell'(x)$ is at least $\tau$ and the other is less than $\tau$, so $y_p<\tau\le y_{p+m}$. There is at most one such interval $I=I(\tau)$ of length $m$, because the half-open ranges $(y_p,y_{p+m}]$ are disjoint. The largest difference between $\ell$ and $\ell'$ occurs at the midpoint and equals $\frac12s_Imd_I$. So $|\ell(x)-\tau|\le\frac12s_Imd_I$. Since $\ell$ has slope $s_I$, these $x$ lie in an interval of length $md_I$, see \cref{fig:chord}. It contains at most $md_I/h+1$ sample points.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.3cm,y=1.05cm,every node/.style={font=\small}]
+\draw[very thin] (0,0)--(8,0);
+\draw[very thin] (0,-0.12)--(0,0.12);
+\draw[very thin] (4,-0.12)--(4,0.12);
+\draw[very thin] (8,-0.12)--(8,0.12);
+\node[below] at (0,-0.12) {$p$};
+\node[below] at (4,-0.12) {$p+m/2$};
+\node[below] at (8,-0.12) {$p+m$};
+\draw[gray] (-0.3,1.0)--(8.3,1.0) node[right,black] {$\tau_1$};
+\draw[gray] (-0.3,2.6)--(8.3,2.6) node[right,black] {$\tau_2$};
+\draw[thick,dashed] (0,0.2)--(8,4.2);
+\draw[very thick] (0,0.2)--(4,3.2)--(8,4.2);
+\draw[line width=3.2pt] (1.0667,1.0)--(1.6,1.0);
+\draw[line width=3.2pt] (3.2,2.6)--(4.8,2.6);
+\draw[<->] (4,2.2)--(4,3.2);
+\node[right] at (4.72,1.75) {$\frac12s_Imd_I$};
+\draw[very thin] (4.05,2.33)--(4.75,1.85);
+\node[left] at (2.75,2.45) {$\ell'$};
+\node[right] at (6.35,3.2) {$\ell$};
+\draw[very thin,<->] (8.95,1.0)--(8.95,2.6) node[midway,right] {$r$};
+\end{tikzpicture}
+\caption{One step of the approximation. The chord $\ell$ on $[p,p+m]$ (dashed) is replaced by the chords $\ell'$ on the two halves (solid). Each of the thresholds $\tau_1,\tau_2$ is crossed by $\ell$ and $\ell'$ at different places, and the box row changes only on the thick segments, whose length is at most $md_I$.}
+\label{fig:chord}
+\end{figure}
+
+\phantomsection\label{nt:au}For a threshold $\tau$ with $I(\tau)$ moderate let $\alpha_{\tau,u}$ be $h$ times the number of these sample points in the box column $u$, and put $\alpha_{\tau,u}=0$ for the other $\tau$. Then
+\[
+\sum_u\alpha_{\tau,u}^2\le\Bigl(\sum_u\alpha_{\tau,u}\Bigr)^2\le(md_{I(\tau)}+h)^2\le2m^2d_{I(\tau)}^2+2h^2 .
+\]
+Since $\mathbf 1\{z=v\}=\mathbf 1\{z\ge v\}-\mathbf 1\{z\ge v+1\}$, we have $|c'_{u,v}|\le\alpha_{vr,u}+\alpha_{(v+1)r,u}$. An interval $I$ of length $m$ and slope $s_I$ contains at most $1+s_Im/r=1+qs_I$ thresholds in its range $(y_p,y_{p+m}]$, and there are fewer than $K$ thresholds in all. Therefore
+\[
+\sum_{u,v}(c'_{u,v})^2\le4\sum_\tau\sum_u\alpha_{\tau,u}^2\le8\sum_{\substack{I\in\mathcal I_{k,j}\\\text{moderate}}}(1+qs_I)m^2d_I^2+8Kh^2 .
+\]
+Now $1+qs_I\le\max(1,q)(1+s_I)$ and $\Lambda_{k,j}\,m\max(1,q)=qN$, because $\max(m,r)=r\max(1,q)$. Also $\Lambda_{k,j}\le K$ and $Kh=N/A$. Hence
+\[
+\Lambda_{k,j}\sum_{u,v}(c'_{u,v})^2\le8qN\,E_{k,j}+8\frac{N^2}{A^2}.
+\]
+Finally $V_{k,j}\le2\sum(c')^2+2\sum(c'')^2$ and $\Lambda_{k,j}r\le N$ give \eqref{eq:var1}.
+\end{proof}
+
+\subsection{Conclusion}\label{sec:sum}
+\leavevmode\phantomsection\label{nt:Gamma}Let $\Gamma$ be the maximum of the ratios
+\[
+\frac{|Z_k(z_{k,0})|}{\sqrt{Nr_k\Lambda_{k,0}}},\qquad
+\frac{|Z_k(z_{k,j+1})-Z_k(z_{k,j})|}{\sqrt{\Lambda_{k,j}V_{k,j}}}
+\]
+over $T\le k\le n-T$, $0\le j<2T$ and all lists $y$, where ratios with $V_{k,j}=0$ are omitted, since then the numerator is zero. The coefficients of $Z_k(z_{k,0})$ lie in $[0,r_k]$ and add up to $N$, so its variance is at most $Nr_k$. Each ratio is thus the absolute value of a centered normal variable of variance at most $1/\Lambda_{k,j}$. For fixed $k$ and $j$ the number of pairs $(z_{k,j},z_{k,j+1})$ is at most $\exp(C\Lambda_{k,j}\log A)$ by \cref{lem:count}, because $\Lambda_{k,j+1}\le2\Lambda_{k,j}$. There are at most $n(2T+1)\le A^2$ choices of $k$ and of the kind of ratio, and $\Lambda_{k,j}\ge1$. \phantomsection\label{nt:tdev}Let $C$ be the constant in the bound $\exp(C\Lambda_{k,j}\log A)$ for the number of pairs. For $\rho^2\ge2C\log A$ the union bound gives
+\[
+\mathbb P(\Gamma>\rho)\le\sum2\exp\Bigl(C\Lambda_{k,j}\log A-\frac{\rho^2\Lambda_{k,j}}2\Bigr)\le2A^2\exp\Bigl(C\log A-\frac{\rho^2}2\Bigr),
+\]
+where the sum is over these choices, and integration over $\rho$ yields
+\begin{equation}\label{eq:Gamma}
+\mathbb E\Gamma\le C\sqrt{\log A}.
+\end{equation}
+
+Let $y$ be any list. Since $z_{k,2T}=\lfloor y/r_k\rfloor$ and $Nr_k\Lambda_{k,0}=N^2/A$,
+\begin{equation}\label{eq:tele}
+\Bigl|\sum_{k=T}^{n-T}Z_k\bigl(\lfloor y/r_k\rfloor\bigr)\Bigr|\le\Gamma\Bigl(\frac{nN}{\sqrt A}+\sum_{j=0}^{2T-1}\sum_{k=T}^{n-T}\sqrt{\Lambda_{k,j}V_{k,j}}\Bigr).
+\end{equation}
+Fix $j$ and let $q=A2^{-j}$. By \eqref{eq:var1}, the Cauchy--Schwarz inequality in $k$ and \cref{lem:sums},
+\begin{align}
+\sum_k\sqrt{\Lambda_{k,j}V_{k,j}}
+&\le4\sqrt{qnN\sum_kE_{k,j}}+\frac{4nN}A+2\sqrt{nN\sum_kS_{k,j}}\notag\\
+&\le CN\bigl(\sqrt{qn\log A}+\sqrt{nT\log A}\bigr),\label{eq:small}
+\end{align}
+while \eqref{eq:var2} gives for $q\ge1$
+\begin{equation}\label{eq:large}
+\sum_k\sqrt{\Lambda_{k,j}V_{k,j}}\le\frac{\sqrt2\,nN}{\sqrt q}.
+\end{equation}
+\phantomsection\label{nt:qstar}Let $q_*=\sqrt{n/\log A}$, which is at least $1$. We use \eqref{eq:small} for $q\le q_*$ and \eqref{eq:large} for $q>q_*$. As $j$ varies, $q$ runs through powers of two, so both sums over $j$ are geometric apart from the last term in \eqref{eq:small}, see \cref{fig:scales}. Hence
+\begin{align*}
+\sum_{j=0}^{2T-1}\sum_{k=T}^{n-T}\sqrt{\Lambda_{k,j}V_{k,j}}
+&\le CN\Bigl(\sqrt{q_*n\log A}+\frac n{\sqrt{q_*}}+T\sqrt{nT\log A}\Bigr)\\
+&\le CNn^{3/4}(\log A)^{1/4}
+\end{align*}
+for large $n$, because $T$ and $\log A$ are of order $\log n$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,every node/.style={font=\small}]
+\draw[->] (0,0)--(10.6,0) node[right] {$q$};
+\draw[->] (0,0)--(0,4.3);
+\draw[thick] (0.4,0.7)--(5.2,3.1);
+\draw[thick] (5.2,3.1)--(10.0,0.7);
+\draw[dashed] (5.2,3.1)--(6.6,3.8);
+\draw[dashed] (5.2,3.1)--(3.8,3.8);
+\draw[densely dotted] (5.2,0)--(5.2,3.1)--(0,3.1);
+\draw (2.6,0.07)--(2.6,-0.07) node[below] {$1$};
+\draw (5.2,0.07)--(5.2,-0.07) node[below] {$q_*=\sqrt{n/\log A}$};
+\draw (10.0,0.07)--(10.0,-0.07) node[below] {$A$};
+\node[left] at (0,3.1) {$n^{3/4}(\log A)^{1/4}$};
+\node at (2.05,2.35) {$\sqrt{qn\log A}$};
+\node at (8.35,2.25) {$n/\sqrt q$};
+\end{tikzpicture}
+\caption{The bounds \eqref{eq:small}, without its last term, and \eqref{eq:large} for the sum over all levels, divided by $N$ and without constants, in logarithmic scales. The variable $q=m/r$ is the ratio of the chord length to the box side. The sum over $q=A2^{-j}$ is of the order of its largest term.}
+\label{fig:scales}
+\end{figure}
+
+Insert this into \eqref{eq:tele}, note that $n/\sqrt A\le\sqrt n$, and take the supremum over $y$ and the expectation. With \eqref{eq:G}, \eqref{eq:UW} and \eqref{eq:Gamma},
+\[
+\mathbb E\mathcal G\le CTN\sqrt n+C\sqrt{\log A}\;Nn^{3/4}(\log A)^{1/4}\le CNn^{3/4}(\log n)^{3/4}.
+\]
+Now \eqref{eq:red} and $\mathbb E U\le Cn$ give \eqref{eq:upper}. \qed
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is $\mathbb E L_n$ of order $Nn^{3/4}$ in the plane? The power of $\log n$ in \eqref{eq:upper} comes from two places. Every interval contributes a factor $A^C$ to the number of lists in \cref{lem:count}, which gives $\sqrt{\log A}$ in \eqref{eq:Gamma}, and slopes far from $1$ give the factor $\log A$ in \cref{lem:energy}. For independent weights with critical tails there is no such loss~\cite[Theorem~5]{BSV1}.
+\item What is the exponent of $n$ for $L_n^{(d)}$ when $d\ge3$? By \cref{thm:thick} it is at least $3/4$. The proof of the upper bound does not extend directly, because \cref{sec:lists} writes a path as two monotone lists, and \cref{lem:var} uses that each threshold is crossed in only one interval.
+\item Let $\gamma\ge3/4$. Is there $\beta>0$ such that, with probability tending to one, every directed path in the plane has at most $2^ne^{-n^\beta}$ sites of weight at least $n^\gamma$? This is the conjecture of \cite[Section~1.5]{GGJ} for the values of $\gamma$ that \cref{thm:thick} leaves open. The bound \eqref{eq:upper} concerns the sum of all weights on a path, in which large positive and negative weights may cancel, so it does not control the number of large ones.
+\item Does the passage time have the same exponent when $X_n$ is replaced by the discrete Gaussian free field in a square of side $2^n$, as asked for logarithmic corrections in~\cite{GGN}? Both \cref{lem:detect,lem:var} use that the label of a box is constant on the box and independent of the other labels, and this fails for the free field.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code or data is used in this paper. The source files and the compiled paper are released with the paper at \url{https://github.com/yspennstate/the-exponent-of-directed-last-passage-on-the-planar-branching-random-walk}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks Shirshendu Ganguly, Victor Ginsburg, Kaihao Jing and Kyeongsik Nam, whose papers~\cite{GGN,GGJ} raise the question addressed here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics, which uses Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author chose the project, its goals and its list of problems, from which the question on the exponent in~\cite[Section~1.5]{GGJ} was taken, and directed the work of the agents. Results known before this work are the lower bound with exponent $1/2$ and the concentration of the passage time, due to Ganguly, Ginsburg and Nam~\cite{GGN}, and the results of Baslingker, Spivak and Vir\'ag~\cite{BSV1,BSV2} for independent weights. For independent noise the exponent $3/4$ is due to Leighton and Shor~\cite{LS}, with later work in~\cite{Talagrand,DW,OP}. Switching between routes along pieces of small slope in planar log-correlated fields is due to Ding and Goswami~\cite{DG19}. \Cref{thm:main,thm:thick} are the contribution of this paper.
+For this paper an OpenAI Codex agent developed the lower bound of \cref{sec:lower} and an upper bound with the factor $(\log n)^{7/4}$, including \cref{lem:detect,lem:count,lem:energy,lem:sums} and the bound for the length of the changes at a threshold in the proof of \cref{lem:var}. A Claude (Anthropic) agent checked these proofs line by line and noted their consequence for the conjecture on the number of sites of large weight. A second Claude agent (Claude Opus 5.6) derived every step again, proved the variance bound of \cref{lem:var}, which gives the factor $(\log n)^{3/4}$, extended the lower bound to all dimensions, proved \cref{thm:thick}, searched the literature, verified the citations, drew the figures and wrote the manuscript. A third Claude agent derived all proofs again independently and pointed out the relation to~\cite{DG19}, and a Claude agent (Claude Fable 5.2) wrote the comparison with~\cite{DG17,DG19} and revised the wording and the notation.
+No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[AT07]{AT} R.~J.~Adler and J.~E.~Taylor, \emph{Random Fields and Geometry}, Springer Monographs in Mathematics, Springer, 2007. \url{https://doi.org/10.1007/978-0-387-48116-6}.
+
+\bibitem[BSV26a]{BSV1} J.~Baslingker, D.~Spivak and B.~Vir\'ag, \emph{The shape function of last passage percolation up to constants}, arXiv:2611.24319v1, 2026. \url{https://arxiv.org/abs/2611.24319v1}.
+
+\bibitem[BSV26b]{BSV2} J.~Baslingker, D.~Spivak and B.~Vir\'ag, \emph{Sharp integral condition for linear growth of greedy lattice animals}, arXiv:2611.24341v1, 2026. \url{https://arxiv.org/abs/2611.24341v1}.
+
+\bibitem[CPP97]{CPP} L.~Chayes, R.~Pemantle and Y.~Peres, \emph{No directed fractal percolation in zero area}, J.~Stat.\ Phys.\ 88 (1997), no.~5--6, 1353--1362. \url{https://doi.org/10.1007/BF02732437}.
+
+\bibitem[CGGK93]{CGGK} J.~T.~Cox, A.~Gandolfi, P.~S.~Griffin and H.~Kesten, \emph{Greedy lattice animals I: upper bounds}, Ann.\ Appl.\ Probab.\ 3 (1993), no.~4, 1151--1169. \url{https://doi.org/10.1214/aoap/1177005277}.
+
+\bibitem[DG17]{DG17} J.~Ding and S.~Goswami, \emph{First passage percolation on the exponential of two-dimensional branching random walk}, Electron.\ Commun.\ Probab.\ 22 (2017), paper no.~69, 14~pp. \url{https://doi.org/10.1214/17-ECP102}; \url{https://arxiv.org/abs/1511.06932}.
+
+\bibitem[DG19]{DG19} J.~Ding and S.~Goswami, \emph{Upper bounds on Liouville first-passage percolation and Watabiki's prediction}, Comm.\ Pure Appl.\ Math.\ 72 (2019), no.~11, 2331--2384. \url{https://doi.org/10.1002/cpa.21846}; \url{https://arxiv.org/abs/1610.09998}.
+
+\bibitem[DGZ26]{DGZ} J.~Ding, E.~Gwynne and Z.~Zhuang, \emph{Percolation of thick points of the log-correlated Gaussian field in high dimensions}, Adv.\ Math.\ 490 (2026), 110846. \url{https://doi.org/10.1016/j.aim.2026.110846}.
+
+\bibitem[DW23]{DW} J.~Ding and M.~Wirth, \emph{Correlation length of the two-dimensional random field Ising model via greedy lattice animal}, Duke Math.\ J.\ 172 (2023), no.~9, 1781--1811. \url{https://doi.org/10.1215/00127094-2022-0077}; \url{https://arxiv.org/abs/2011.08768}.
+
+\bibitem[GGJ26]{GGJ} S.~Ganguly, V.~Ginsburg and K.~Jing, \emph{Directed fractal percolation and non-Lipschitz variants}, arXiv:2610.12366v1, 2026. \url{https://arxiv.org/abs/2610.12366v1}.
+
+\bibitem[GGN24]{GGN} S.~Ganguly, V.~Ginsburg and K.~Nam, \emph{Last passage percolation in hierarchical environments}, Ann.\ Probab., to appear; arXiv:2411.08018v3, 2024. \url{https://arxiv.org/abs/2411.08018v3}.
+
+\bibitem[HM07]{HM} B.~Hambly and J.~B.~Martin, \emph{Heavy tails in last-passage percolation}, Probab.\ Theory Related Fields 137 (2007), no.~1--2, 227--275. \url{https://doi.org/10.1007/s00440-006-0019-0}.
+
+\bibitem[LS89]{LS} T.~Leighton and P.~Shor, \emph{Tight bounds for minimax grid matching with applications to the average case analysis of algorithms}, Combinatorica 9 (1989), no.~2, 161--187. \url{https://doi.org/10.1007/BF02124678}.
+
+\bibitem[Mar02]{Martin} J.~B.~Martin, \emph{Linear growth for greedy lattice animals}, Stochastic Process.\ Appl.\ 98 (2002), no.~1, 43--66. \url{https://doi.org/10.1016/S0304-4149(01)00142-9}.
+
+\bibitem[OttPal26]{OP} F.~Otto and M.~Palmieri, \emph{Quantitative homogenization of the maximal action of curves in a Brownian potential}, arXiv:2604.27519v2, 2026. \url{https://arxiv.org/abs/2604.27519v2}.
+
+\bibitem[OttPW26]{OPW} F.~Otto, M.~Palmieri and C.~Wagner, \emph{On minimizing curves in a Brownian potential}, Probab.\ Theory Related Fields 196 (2026), no.~3--4, 1319--1380. \url{https://doi.org/10.1007/s00440-026-01468-y}.
+
+\bibitem[Shm26a]{ShmGrowth} Y.~Shmalo, \emph{Growth and fluctuations of directed passage in dyadic fractal percolation}, Zenodo, December 2026. \url{https://doi.org/10.5281/zenodo.25157917}.
+
+\bibitem[Shm26b]{ShmPower} Y.~Shmalo, \emph{A power saving for directed paths in planar dyadic fractal percolation}, Zenodo, December 2026. \url{https://doi.org/10.5281/zenodo.25164881}.
+
+\bibitem[Tal21]{Talagrand} M.~Talagrand, \emph{Upper and Lower Bounds for Stochastic Processes: Decomposition Theorems}, 2nd ed., Ergebnisse der Mathematik und ihrer Grenzgebiete, 3.~Folge, vol.~60, Springer, 2021. \url{https://doi.org/10.1007/978-3-030-82595-9}.
+
+\bibitem[Zei16]{Zeitouni} O.~Zeitouni, \emph{Branching random walks and Gaussian fields}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ 91, Amer.\ Math.\ Soc., 2016, 437--471. \url{https://doi.org/10.1090/pspum/091}.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.47\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$d$, $n$, $N$ & Dimension, depth of the tree, side $2^n$ of the grid & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\
+$k$, $r_k$, box & Level, box side $N2^{-k}$, cube of side $r_k$ in the partition of level $k$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:levels]{p.~\pageref*{nt:levels}}} \\
+$Q$, $\xi_Q$ & Box and its standard normal label & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:label]{p.~\pageref*{nt:label}}} \\
+$v$, $Q_k(v)$, $X_n(v)$ & Site, box of level $k$ containing it, weight of the site & \mbox{\cref{sec:intro}} & (\ref*{eq:field}), \mbox{\hyperref[eq:field]{p.~\pageref*{eq:field}}} \\
+$\pi$ & Directed path between opposite corners & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:path]{p.~\pageref*{nt:path}}} \\
+$L_n^{(d)}$, $L_n$ & Largest weight of a directed path in dimension $d$ and in the plane & \mbox{\cref{sec:intro}} & (\ref*{eq:L}), \mbox{\hyperref[eq:L]{p.~\pageref*{eq:L}}} \\
+$c$, $C$ & Positive absolute constants that may change from line to line & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:const]{p.~\pageref*{nt:const}}} \\
+$\gamma$, $\beta$ & Exponents in the conjecture on the number of sites of weight at least $n^\gamma$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}} \\
+$c_d$, $c_d'$ & Constants depending only on the dimension & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:thick}, \mbox{\hyperref[thm:thick]{p.~\pageref*{thm:thick}}} \\
+$M$, $\sigma^2$ & Number of normal variables in a maximum, bound for their variances & \mbox{\cref{sec:intro}} & Rem.~\ref*{rem:single}, \mbox{\hyperref[rem:single]{p.~\pageref*{rem:single}}} \\
+$\alpha$ & Exponent of the tail of an independent weight in the quoted results & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}} \\
+$\nu$ & Law of an independent weight in the quoted results & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}} \\
+$x$ & In Section 1, level at which the tail of a weight is taken in the quoted results & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}} \\
+$\zeta$ & Small fixed parameter of the weights in the results quoted from Ding and Goswami & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}} \\
+$r$, $D$, $a$ & In the outline, box side, length of an interval and change of slope on it & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:outline]{p.~\pageref*{nt:outline}}} \\
+$c_Q$ & Number of sites of a path in the box $Q$ & \mbox{\cref{sec:conc}} & Sec.~2, \mbox{\hyperref[nt:visits]{p.~\pageref*{nt:visits}}} \\
+$u$ & In Section 2, size of a deviation from the mean & \mbox{\cref{sec:conc}} & (\ref*{eq:conc}), \mbox{\hyperref[eq:conc]{p.~\pageref*{eq:conc}}} \\
+$\varepsilon$ & Relative size of a deviation & \mbox{\cref{sec:conc}} & Sec.~2, \mbox{\hyperref[nt:eps]{p.~\pageref*{nt:eps}}} \\
+$K_0$, $\kappa$ & Number of sites of large weight on the optimal path, constant $2^{-13}/d$ & \mbox{\cref{sec:conc}} & Sec.~2, \mbox{\hyperref[nt:Knum]{p.~\pageref*{nt:Knum}}} \\
+$B$, $b$, $a$ & Ratio of interval length to box side, its binary logarithm, slope $16/B$ of a tent & \mbox{\cref{sec:lower}} & Sec.~3.1, \mbox{\hyperref[nt:Ba]{p.~\pageref*{nt:Ba}}} \\
+$j$, $D$, $r$ & In Section 3, generation, interval length $N16^{-j}$ and box side $D/B$ & \mbox{\cref{sec:lower}} & Sec.~3.1, \mbox{\hyperref[nt:gen]{p.~\pageref*{nt:gen}}} \\
+$g$, $I$, $p$, $\sigma_I$, active & Current function, interval and its left end, sign of its tent, interval with slope within $1/2$ of $1$ & \mbox{\cref{sec:lower}} & (\ref*{eq:tent}), \mbox{\hyperref[nt:tent]{p.~\pageref*{nt:tent}}} \\
+$x$ & In Section 3, point of $[0,N]$ at which $g$ and $H$ are evaluated & \mbox{\cref{sec:lower}} & Sec.~3.1, \mbox{\hyperref[nt:tent]{p.~\pageref*{nt:tent}}} \\
+$H$ & Function after the last generation & \mbox{\cref{sec:lower}} & Sec.~3.1, \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}} \\
+$i$, $l$ & Column and row of a site & \mbox{\cref{sec:lower}} & Sec.~3, \mbox{\hyperref[nt:il]{p.~\pageref*{nt:il}}} \\
+$f_i$ & Height at which the path enters column $i$ & \mbox{\cref{sec:lower}} & Sec.~3.1, \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}} \\
+$t$, $l_0$, $\mathcal S_I$ & First column of a box column, lowest row of a box, set of boxes that detect the sign on $I$ & \mbox{\cref{sec:lower}} & (\ref*{eq:band}), \mbox{\hyperref[nt:SI]{p.~\pageref*{nt:SI}}} \\
+$M_I$ & Number of boxes in $\mathcal S_I$ & \mbox{\cref{sec:lower}} & Sec.~3.2, \mbox{\hyperref[nt:MI]{p.~\pageref*{nt:MI}}} \\
+$\eta$ & Number of generations after generation $j$ & \mbox{\cref{sec:lower}} & Lem.~\ref*{lem:detect}, \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}} \\
+$w$ & A real number in $[0,N]$ & \mbox{\cref{sec:lower}} & Lem.~\ref*{lem:detect}, \mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}} \\
+$\mathcal F_j$ & $\sigma$-algebra of the labels used before generation $j$ & \mbox{\cref{sec:lower}} & Sec.~3.3, \mbox{\hyperref[nt:Fj]{p.~\pageref*{nt:Fj}}} \\
+$\pi$ & Under the square roots in Section 3.3, the number $3.14\ldots$ & \mbox{\cref{sec:lower}} & Sec.~3.3, \mbox{\hyperref[nt:pinum]{p.~\pageref*{nt:pinum}}} \\
+$y$, $y_i$, $y_N$ & Nondecreasing list of heights, its entries, and $y_N=y_{N-1}$ & \mbox{\cref{sec:upper}} & Sec.~4.1, \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}} \\
+$U$, $W$ & Largest absolute value of a site weight and of a label & \mbox{\cref{sec:upper}} & Sec.~4.1, \mbox{\hyperref[nt:UW]{p.~\pageref*{nt:UW}}} \\
+$\mathcal G$ & Largest absolute weight of a monotone list & \mbox{\cref{sec:upper}} & (\ref*{eq:red}), \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}} \\
+$T$, $A$ & $\lceil\log_2n\rceil$ and $2^T$ & \mbox{\cref{sec:upper}} & Sec.~4.1, \mbox{\hyperref[nt:TA]{p.~\pageref*{nt:TA}}} \\
+$r$, $K$, $h$ & In Section 4, box side $r_k$, number $N/r$ of box rows, distance $r/A$ of sample points & \mbox{\cref{sec:upper}} & Sec.~4.1, \mbox{\hyperref[nt:Kh]{p.~\pageref*{nt:Kh}}} \\
+$x$, $z$, $Z_k(z)$ & In Section 4, sample point, list of box rows and its label sum & \mbox{\cref{sec:upper}} & (\ref*{eq:Z}), \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}} \\
+$u$, $v$, $\xi_{k,u,v}$ & In Section 4, box column, box row and label of that box of level $k$ & \mbox{\cref{sec:upper}} & Sec.~4.1, \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}} \\
+$j$, $m$, $q$ & In Section 4, index of the approximation, chord length $Ar2^{-j}$, ratio $m/r$ & \mbox{\cref{sec:upper}} & (\ref*{eq:mq}), \mbox{\hyperref[nt:mq]{p.~\pageref*{nt:mq}}} \\
+coarse interval, $p_0$, rise & Interval of length $Ar$, its left end, and the increase $y_{p_0+Ar}-y_{p_0}$ of the list on it & \mbox{\cref{sec:upper}} & Sec.~4.2, \mbox{\hyperref[nt:coarse]{p.~\pageref*{nt:coarse}}} \\
+$z_{k,j}$ & List of box rows of the approximation & \mbox{\cref{sec:upper}} & Sec.~4.2, \mbox{\hyperref[nt:code]{p.~\pageref*{nt:code}}} \\
+$\ell$ & Chord of $y$ & \mbox{\cref{sec:upper}} & Sec.~4.2, \mbox{\hyperref[nt:chord]{p.~\pageref*{nt:chord}}} \\
+$\Lambda$, $\Lambda_{k,j}$ & $N/\max(m,r)$; the logarithm of the number of lists is at most $C\Lambda\log A$ & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:count}, \mbox{\hyperref[nt:Lambda]{p.~\pageref*{nt:Lambda}}} \\
+$\mu$, $\omega$ & Integers in the bound for a binomial coefficient & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:count}, \mbox{\hyperref[nt:binom]{p.~\pageref*{nt:binom}}} \\
+$u_0$, $u_1$, $\alpha_0$, $\alpha_1$, $\theta$ & Integer and fractional parts of the endpoint heights divided by $r$, relative position of a sample point & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:count}, \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}} \\
+$|I|$, $s_I$, $d_I$ & Length of a dyadic interval, slope of the list on it, relative difference of the slopes on its halves & \mbox{\cref{sec:upper}} & Sec.~4.3, \mbox{\hyperref[nt:slope]{p.~\pageref*{nt:slope}}} \\
+$\delta$, moderate, steep, flat & $A^{-2}$; slope in $[\delta,A^2]$, above $A^2$, below $\delta$ & \mbox{\cref{sec:upper}} & Sec.~4.3, \mbox{\hyperref[nt:moderate]{p.~\pageref*{nt:moderate}}} \\
+$\phi(s)$ & Convex function of the slope $s$ & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:energy}, \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}} \\
+$\mathcal I_{k,j}$, $E_{k,j}$, $S_{k,j}$ & Intervals of length $m$ in coarse intervals of rise at least $r$, weighted sum of $d_I^2$ over the moderate ones, total length of the others & \mbox{\cref{sec:upper}} & Sec.~4.3, \mbox{\hyperref[nt:ES]{p.~\pageref*{nt:ES}}} \\
+$I_0$, $I_i$, $I_j$ & Dyadic intervals between the coarse interval $I_0$ and $I_j=I$, numbered by $i$ & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:sums}, \mbox{\hyperref[nt:chain]{p.~\pageref*{nt:chain}}} \\
+$J$ & Ancestor of $I$ that is steep or has $d_J$ bounded below & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:sums}, \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}} \\
+$V_{k,j}$ & Variance of the change of the label sum in one refinement & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:var}, \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+$z'$, $c_{u,v}$, $\mathbf 1\{\cdot\}$ & Next list, coefficient of $\xi_{k,u,v}$ in the change, indicator & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:var}, \mbox{\hyperref[nt:zz]{p.~\pageref*{nt:zz}}} \\
+$c'_{u,v}$, $c''_{u,v}$ & Parts of $c_{u,v}$ from moderate and from other intervals; $c'$ and $c''$ stand for the two families & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:var}, \mbox{\hyperref[nt:split]{p.~\pageref*{nt:split}}} \\
+$\tau$, $I(\tau)$, $\ell'$ & Threshold, a multiple of $r$; interval on which it is crossed; chords on the two halves & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:var}, \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}} \\
+$\alpha_{\tau,u}$ & Changed length at the threshold $\tau$ in box column $u$ & \mbox{\cref{sec:upper}} & Lem.~\ref*{lem:var}, \mbox{\hyperref[nt:au]{p.~\pageref*{nt:au}}} \\
+$\Gamma$ & Largest normalized change of a label sum & \mbox{\cref{sec:upper}} & Sec.~4.5, \mbox{\hyperref[nt:Gamma]{p.~\pageref*{nt:Gamma}}} \\
+$\rho$ & Level exceeded by $\Gamma$ & \mbox{\cref{sec:upper}} & Sec.~4.5, \mbox{\hyperref[nt:tdev]{p.~\pageref*{nt:tdev}}} \\
+$q_*$ & Ratio $\sqrt{n/\log A}$ at which the two bounds agree & \mbox{\cref{sec:upper}} & Sec.~4.5, \mbox{\hyperref[nt:qstar]{p.~\pageref*{nt:qstar}}} \\
+\end{longtable}
+\end{document}
